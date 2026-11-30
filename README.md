@@ -3,47 +3,54 @@
 
 # session-recall
 
-A lightweight skill+hook to give Claude Code continuity at launch — no more startup amnesia.
+A lightweight skill+hook to give Claude Code continuity at startup — no more launch amnesia.
 
----
+![Claude Code starting a fresh session — no recollection of the last one](images/claude-capture.png)
+
 ### The Problem
 
-Every Claude Code session starts from nothing. Yesterday you spent an hour deciding how to license a project, and today, in a different folder, Claude has never heard of it. You explain it all again, and so does Claude.
+Every Claude Code session starts with nothing.
 
-`--continue` brings back one whole conversation, which is much more than you need and only works in the folder it came from. What you usually want is what a colleague would want after a weekend: a few lines on where things stand.
+For example, one day I spent an hour with Claude deciding how to license a project. The next day I needed to make a similar decision about a different project and Claude had no memory of our previous conversation.
 
----
-### What It Does
+I had to explain everything all over again in order to discuss information that any human could have pulled up instantly.
 
-You end a session you care about with `/bye`. Claude writes two short notes:
+It's possible to launch with `--continue`, but that brings back the whole context — it's more than I want, consumes a bunch of tokens, and only works in the original folder.
 
-- a dated entry in `RECALL.md` in the project folder: what's done, where things stand, the very next step
-- one entry for this project in `~/.claude/recall-global.md`, a list of your 15 most recent projects, 300 characters each
-
-The next time you start Claude Code, in any folder, a hook reads both files into the session before you type anything. Claude starts out knowing what you've been doing everywhere, and the details of the folder you're in.
-
-Without it:
-
-```
-> where were we?
-I don't have any record of previous sessions. Could you tell me what you were working on?
-```
-
-With it:
-
-```
-> where were we?
-On the 20th the tide chart started reading the station from the URL. You were going to check
-narrow screens and then upload. Separately, you settled on MIT + CC BY 4.0 for the photo app
-yesterday, if that matters here.
-```
-
-Quick sessions that you end with a plain `/exit` leave nothing behind. `/bye` is your way of saying "this mattered, I'll be back."
+**I wanted to come back to a coworker who knows what we're working on, anywhere on my system.**
 
 ---
-### Install
+### The Solution
 
-You need Claude Code and bash (macOS and Linux have it; on Windows, use WSL or Git Bash).
+This repo gives Claude a useful and lightweight memory.
+
+If your session isn't worth remembering, end with `/exit`, as usual.
+
+However, if you want Claude to remain aware of what you've accomplished, type `/bye` before ending the session.
+
+Claude will write two short notes:
+
+- a **dated entry** in the current folder, in `./RECALL.md`: what's done, where things stand, next steps
+- a **project entry** in `~/.claude/recall-global.md`, containing the 15 most recent projects (about 300 characters each)
+
+When you start Claude Code in *any* folder, Claude reads both files into the session before you type anything.
+
+**Claude launches with awareness of the project you're in, as well as a good idea of what you've been doing everywhere else.**
+
+A (real) example:
+```
+> where were we?
+
+You're on branch dev, where LUT color maps have replaced the old gradient maps, there are
+new tutorial screens, and Image Defaults gained a Saturation row (820314a). That last commit
+is installed on the 17 Pro but not pushed yet, so next we check that the Image Defaults pane
+still fits with five rows, then push dev whenever you want a TestFlight build.
+```
+
+---
+### Installation
+
+Requires **Claude Code** and **Bash**:
 
 ```
 git clone https://github.com/acswift/session-recall.git
@@ -53,40 +60,51 @@ cp skills/bye/SKILL.md ~/.claude/skills/bye/
 cp hooks/session-start.sh ~/.claude/hooks/
 ```
 
-Then add the hook from `settings-snippet.json` to `~/.claude/settings.json`. If that file doesn't exist yet, copy the snippet as is. If it does, merge the `"hooks"` block into it by hand — and if you already have a `SessionStart` hook, add this one to its list rather than replacing it.
+Add the hook from `settings-snippet.json` to `~/.claude/settings.json`:
+- if that file doesn't exist yet, copy the snippet as is
+- if it does, merge the `"hooks"` block into it by hand  
+  — if you already have a `SessionStart` hook, add this one to the list instead of replacing it
 
-Start a new session, do something worth remembering, and type `/bye`.
+1. start a new session
+2. do something worth remembering
+3. type `/bye` (you'll still type `/exit` afterwards)
 
 ---
 ### How It Works
 
-There are three pieces, all plain text you can read in a few minutes:
+There are three pieces, all easy to read:
 
-- `skills/bye/SKILL.md` — instructions Claude follows when you type `/bye`
-- `hooks/session-start.sh` — prints the two recall files; Claude Code adds whatever a `SessionStart` hook prints to the new session's context
+- `skills/bye/SKILL.md` — instructions followed when you type `/bye`
+- `hooks/session-start.sh` — runs when a session starts and feeds the two recall files to Claude before you type anything
 - `settings-snippet.json` — tells Claude Code to run that script at every startup
 
-`RECALL.md` keeps a week of entries for one folder. `recall-global.md` keeps one entry per project, newest first, and each entry includes the project's path. So when a topic from another project comes up, Claude knows where to look, and can read that folder's `RECALL.md` for the details.
+> `RECALL.md` keeps a week of entries for one folder.
 
-The skill also watches for decisions that outlast a project, like a license you'll always use or a naming convention, and offers to add them to `~/.claude/CLAUDE.md`, where they'll never age out of the list.
+> `recall-global.md` keeps one entry per project, newest first, and each one includes the project's path. So when a topic from another project comes up, Claude knows where to look, and can read that folder's `RECALL.md` for the details.
+
+Claude also watches for decisions that could outlast the project, like a license you'll always use, or a naming convention, and offers to add them to `~/.claude/CLAUDE.md` so they'll be permanently available.
 
 The `examples/` folder shows what both files look like after a few sessions.
 
 ---
 ### What It Doesn't Do
 
-On purpose, it doesn't:
+`session-recall` does not:
 
 - save conversations — only the few lines you'd want back
-- search, embed, or index anything; there's no database and nothing to install beyond copying three files
+- search, embed, or index anything; there's no database and nothing to install beyond copying two files and adding a few lines to your settings.
 - run on every exit — only when you say `/bye`
 
-The whole global list is about 4,500 characters at most, roughly 1,100 tokens: a very small part of what Claude Code loads at every startup anyway.
+The whole global list is under 6,000 characters at most, or about 1,500 tokens; a very small part of what Claude Code loads at startup anyway.
 
 ---
 ### Using It
 
-RECALL.md files are plain markdown, so read them, edit them, or delete them whenever you like. Some people commit them to the project's repo, others add them to `.gitignore`. Note that both files may name private paths and projects; check before you push one somewhere public.
+`RECALL.md` files are plain markdown, so you can read them, edit them, or delete them as you like.
+
+Depending on the project, it can be appropriate to commit them or simply add them to `.gitignore`.
+
+*Note that both files may name private paths and projects; check before you push to a public repo.*
 
 ---
 ### License
