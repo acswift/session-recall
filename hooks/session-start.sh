@@ -35,7 +35,7 @@ main(){
 #   the big picture first: what's been happening in every project
 
 print_global(){
-  [ -f "$GLOBAL" ] || return
+  [ -f "$GLOBAL" ] || return 0
 
   printf 'Recent projects, from every folder (%s).\n' "$GLOBAL"
   printf 'When a topic touches one of them, read that folder'\''s RECALL.md for details.\n\n'
@@ -48,7 +48,7 @@ print_global(){
 #   then the details for the folder we're in
 
 print_local(){
-  [ -f "$LOCAL" ] || return
+  [ -f "$LOCAL" ] || return 0
 
   printf 'Picking up from last session in this folder:\n\n'
   cat "$LOCAL"
