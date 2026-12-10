@@ -1,6 +1,3 @@
-
-<!-- vim: set foldmethod=marker fmr=###,--- :-->
-
 # Recent Projects
 
 - **tide-chart** · 2026-11-20 · `/Users/sam/Repositories/tide-chart`
