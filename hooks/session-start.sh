@@ -9,7 +9,7 @@
 #   run by the SessionStart hook in ~/.claude/settings.json, in the folder the
 #   session starts in; whatever it prints is added to Claude's context
 #
-#   recall-global.md   one entry per project, from /bye in any folder
+#   recall-global.md   one entry per project, from /thanks in any folder
 #   RECALL.md          this folder's own recent history, if it has one
 
 GLOBAL="$HOME/.claude/recall-global.md"
