@@ -26,7 +26,7 @@ This repo gives Claude a useful and lightweight memory.
 
 If your session isn't worth remembering, end with `/exit`, as usual.
 
-However, if you want Claude to remain aware of what you've accomplished, type `/bye` before ending the session.
+However, if you want Claude to remain aware of what you've accomplished, type `/thanks` before ending the session.
 
 Claude will write two short notes:
 
@@ -55,8 +55,8 @@ Requires **Claude Code** and **Bash**:
 ```
 git clone https://github.com/acswift/session-recall.git
 cd session-recall
-mkdir -p ~/.claude/skills/bye ~/.claude/hooks
-cp skills/bye/SKILL.md ~/.claude/skills/bye/
+mkdir -p ~/.claude/skills/thanks ~/.claude/hooks
+cp skills/thanks/SKILL.md ~/.claude/skills/thanks/
 cp hooks/session-start.sh ~/.claude/hooks/
 ```
 
@@ -67,14 +67,14 @@ Add the hook from `settings-snippet.json` to `~/.claude/settings.json`:
 
 1. start a new session
 2. do something worth remembering
-3. type `/bye` (you'll still type `/exit` afterwards)
+3. type `/thanks` (you'll still type `/exit` afterwards)
 
 ---
 ### How It Works
 
 There are three pieces, all easy to read:
 
-- `skills/bye/SKILL.md` — instructions followed when you type `/bye`
+- `skills/thanks/SKILL.md` — instructions followed when you type `/thanks`
 - `hooks/session-start.sh` — runs when a session starts and feeds the two recall files to Claude before you type anything
 - `settings-snippet.json` — tells Claude Code to run that script at every startup
 
@@ -93,7 +93,7 @@ The `examples/` folder shows what both files look like after a few sessions.
 
 - save conversations — only the few lines you'd want back
 - search, embed, or index anything; there's no database and nothing to install beyond copying two files and adding a few lines to your settings.
-- run on every exit — only when you say `/bye`
+- run on every exit — only when you say `/thanks`
 
 The whole global list is under 6,000 characters at most, or about 1,500 tokens; a very small part of what Claude Code loads at startup anyway.
 

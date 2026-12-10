@@ -1,10 +1,11 @@
 ---
 description: writes a brief RECALL.md entry for this folder, and updates this project's entry in ~/.claude/recall-global.md, so the next session isn't starting from a blank slate
+disable-model-invocation: true
 ---
 
-### what /bye means
+### what /thanks means
 
-The user runs /bye to say "this was important and I'll be coming back to it". Quick sessions end with a plain /exit and leave no trace, on purpose.
+The user runs /thanks to say "this was important and I'll be coming back to it". Quick sessions end with a plain /exit and leave no trace, on purpose.
 
 Use the directory the session started in (the "Primary working directory" from the environment context — not wherever `cd` may have moved to since).
 
