@@ -1,5 +1,7 @@
 # session-recall
 
+[![lint](https://github.com/acswift/session-recall/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/acswift/session-recall/actions/workflows/lint.yml)
+
 A lightweight skill+hook to give Claude Code continuity at startup — no more launch amnesia.
 
 ![Claude Code starting a fresh session — no recollection of the last one](images/claude-capture.png)
